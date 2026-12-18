@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Access</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 22px;
+  background: #101116;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 440px;
+  margin: auto;
+}
+
+.preview {
+  height: 220px;
+  background: #252833;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+}
+
+h2 { margin-top: 25px; }
+
+p {
+  color: #b9bbc5;
+  line-height: 1.6;
+}
+
+.progress {
+  height: 9px;
+  background: #343744;
+  border-radius: 20px;
+  margin: 20px 0;
+}
+
+.bar {
+  height: 100%;
+  width: 0%;
+  background: #ff8a24;
+  border-radius: 20px;
+  transition: .4s;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 11px;
+  background: #ff8a24;
+  color: #111;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.secondary {
+  background: #292c37;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="preview">▶</div>
+
+  <h2>Video Access</h2>
+  <p>স্বাগতম! ভিডিও দেখতে নিচের নির্দেশনা অনুসরণ করুন।</p>
+
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <p id="status">Progress: 0%</p>
+
+  <button onclick="verify()">অ্যাক্সেস যাচাই করুন</button>
+
+  <button class="secondary" onclick="help()">
+    সাহায্য
+  </button>
+
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+function verify() {
+  tg.showAlert("অ্যাক্সেস যাচাইয়ের ব্যবস্থা পরবর্তী ধাপে যুক্ত হবে।");
+}
+
+function help() {
+  tg.showAlert("সহায়তার জন্য আমাদের বটের সঙ্গে যোগাযোগ করুন।");
+}
+</script>
+
+</body>
+</html>
